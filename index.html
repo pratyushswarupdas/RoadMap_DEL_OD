@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Delhi to Cuttack Road Trip Planner</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Font: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: "Inter", sans-serif;
+      background-color: #020617;
+      color: #f8fafc;
+    }
+    /* Custom range slider styling */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 6px;
+      border-radius: 9999px;
+      background: #1e293b;
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 9999px;
+      background: #f59e0b;
+      border: 2px solid #0f172a;
+      cursor: pointer;
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.25);
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 9999px;
+      background: #f59e0b;
+      border: 2px solid #0f172a;
+      cursor: pointer;
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.25);
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-slate-950 text-slate-100 antialiased">
+  <!-- Main Container -->
+  <div class="mx-auto max-w-4xl px-4 py-6 sm:px-6 sm:py-10">
+    <!-- Top Header -->
+    <header class="mb-6 flex flex-col gap-4 rounded-2xl border border-slate-800 bg-slate-900/80 p-5 shadow-xl sm:flex-row sm:items-center sm:justify-between">
+      <div>
+        <div class="inline-flex items-center gap-2 rounded-full border border-amber-500/30 bg-amber-500/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-amber-300">
+          <span>Dec 2026</span>
+          <span>•</span>
+          <span>1,638 km</span>
+          <span>•</span>
+          <span>3 Travelers</span>
+        </div>
+        <h1 class="mt-2.5 text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
+          Delhi <span class="text-amber-400">→</span> Cuttack Road Trip
+        </h1>
+        <p class="mt-1 text-xs text-slate-400 sm:text-sm">
+          Mayur Vihar Phase III • Varanasi (Dev Residency) • Ranchi (Maplewood Hotel) • Kataka
+        </p>
+      </div>
+      <a
+        href="https://www.google.com/maps/dir/Mayur+Vihar+Phase+III,+New+Delhi,+Delhi,+India/Dev+Residency+Hotel,+Varanasi+(A+Unit+of+The+Elegance),+Ho.+No.+B-33,+33-67,+Road,+Rohit+Nagar,+Gandhinagar,+Naria,+Varanasi,+Uttar+Pradesh,+India/Maplewood+Hotel,+Old+Hazaribagh+Road,+Siromtoli+Chowk,+Diocesan+Village,+Ranchi,+Jharkhand,+India/Kataka,+Odisha,+India/data=!4m26!4m25!1m5!1m1!19sChIJR-rTnt_kDDkRAexCzmsOExc!2m2!1d77.3302981!2d28.6095544!1m5!1m1!19sChIJZQEKPbExjjkR90em5QijdQ8!2m2!1d82.9914636!2d25.282134!1m5!1m1!19sChIJ7QJaPWvh9DkRVTbqQtySUyI!2m2!1d85.3332825!2d23.3546355!1m5!1m1!19sChIJga8jIoMNGToRLuU7kRz69SI!2m2!1d85.8829895!2d20.462521!3e0?entry=gemini&utm_source=gemini&utm_campaign=gem-default"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-amber-500 px-4 py-2.5 text-xs font-bold text-slate-950 shadow-lg shadow-amber-500/20 transition hover:bg-amber-400 sm:text-sm"
+      >
+        <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
+        </svg>
+        Open in Google Maps
+      </a>
+    </header>
+
+    <!-- Tab Navigation -->
+    <nav class="mb-6 flex flex-wrap gap-2 rounded-2xl border border-slate-800 bg-slate-900/70 p-1.5 shadow-lg">
+      <button type="button" data-tab="itinerary" class="tab-btn flex-1 rounded-xl bg-amber-500 px-3 py-2.5 text-xs font-bold text-slate-950 transition sm:text-sm">
+        Itinerary
+      </button>
+      <button type="button" data-tab="live" class="tab-btn flex-1 rounded-xl px-3 py-2.5 text-xs font-semibold text-slate-300 transition hover:bg-slate-800 hover:text-white sm:text-sm">
+        Live Route
+      </button>
+      <button type="button" data-tab="budget" class="tab-btn flex-1 rounded-xl px-3 py-2.5 text-xs font-semibold text-slate-300 transition hover:bg-slate-800 hover:text-white sm:text-sm">
+        Toll &amp; Fuel
+      </button>
+      <button type="button" data-tab="checklist" class="tab-btn flex-1 rounded-xl px-3 py-2.5 text-xs font-semibold text-slate-300 transition hover:bg-slate-800 hover:text-white sm:text-sm">
+        Checklist
+      </button>
+    </nav>
+
+    <!-- TAB 1: Itinerary & Rest/Fuel Checkpoints -->
+    <div id="tab-itinerary" class="tab-panel space-y-5">
+      <!-- Day 1 Card -->
+      <section class="rounded-2xl border border-slate-800 bg-slate-900/80 p-5 shadow-xl sm:p-6">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <span class="inline-block rounded-full bg-amber-500/15 px-2.5 py-0.5 text-[11px] font-bold text-amber-300">Day 1 • ~815 km • ~12–14 hrs</span>
+            <h2 class="mt-2 text-lg font-bold text-white sm:text-xl">Mayur Vihar Phase III → Dev Residency Hotel, Varanasi</h2>
+            <p class="mt-1 text-xs text-slate-400">Ho. No. B-33/33-67, Gandhi Nagar, Rohit Nagar, Naria, Bhelupur, Varanasi • Valet parking &amp; 24h reception</p>
+          </div>
+          <div class="text-right">
+            <div class="text-[11px] text-slate-400">Est. Arrival</div>
+            <div id="day1Arrival" class="text-lg font-extrabold text-emerald-400">7:00 PM</div>
+          </div>
+        </div>
+        <div class="mt-4 rounded-xl border border-slate-800 bg-slate-950/60 p-4">
+          <div class="mb-2 flex items-center justify-between text-xs">
+            <span class="font-medium text-slate-300">Departure Time</span>
+            <span id="day1DepLabel" class="font-mono font-bold text-amber-300">5:30 AM</span>
+          </div>
+          <input id="day1DepSlider" type="range" min="240" max="600" step="15" value="330" class="w-full" />
+          <div class="mt-1 flex justify-between text-[10px] text-slate-500">
+            <span>4:00 AM</span>
+            <span>7:00 AM</span>
+            <span>10:00 AM</span>
+          </div>
+          <p id="day1Warning" class="mt-2 text-[11px] text-amber-300"></p>
+        </div>
+
+        <!-- Ganga Expressway Rest Areas -->
+        <div class="mt-4">
+          <h3 class="mb-2.5 text-xs font-bold uppercase tracking-wider text-slate-400">Ganga Expressway Rest &amp; Fuel Checkpoints</h3>
+          <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+            <div class="rounded-xl border border-slate-800 bg-slate-950/50 p-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-white">Durgaganj Rest Area</span>
+                <span class="font-mono text-[10px] text-amber-300">~304 km</span>
+              </div>
+              <p class="mt-0.5 text-[11px] text-slate-400">Mid-morning stretch &amp; washroom break.</p>
+            </div>
+            <div class="rounded-xl border border-slate-800 bg-slate-950/50 p-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-white">Orhar Rest Area &amp; Petrol</span>
+                <span class="font-mono text-[10px] text-amber-300">~393 km</span>
+              </div>
+              <p class="mt-0.5 text-[11px] text-slate-400">Fuel top-up &amp; quick refreshment pause.</p>
+            </div>
+            <div class="rounded-xl border border-slate-800 bg-slate-950/50 p-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-white">Uga Bhad CNG Pump</span>
+                <span class="font-mono text-[10px] text-amber-300">~447 km</span>
+              </div>
+              <p class="mt-0.5 text-[11px] text-slate-400">CNG stop along the corridor if needed.</p>
+            </div>
+            <div class="rounded-xl border border-slate-800 bg-slate-950/50 p-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-white">Mirjahanpur Rest Area</span>
+                <span class="font-mono text-[10px] text-amber-300">~503 km</span>
+              </div>
+              <p class="mt-0.5 text-[11px] text-slate-400">Final expressway pause before Prayagraj/Varanasi.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Day 2 Card -->
+      <section class="rounded-2xl border border-slate-800 bg-slate-900/80 p-5 shadow-xl sm:p-6">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <span class="inline-block rounded-full bg-sky-500/15 px-2.5 py-0.5 text-[11px] font-bold text-sky-300">Day 2 • ~410 km • ~8–9.5 hrs</span>
+            <h2 class="mt-2 text-lg font-bold text-white sm:text-xl">Dev Residency Hotel, Varanasi → Maplewood Hotel, Ranchi</h2>
+            <p class="mt-1 text-xs text-slate-400">Old Hazaribagh Rd, Siromtoli Chowk, Ranchi • Via NH 19 / Sasaram &amp; Chouparan</p>
+          </div>
+          <div class="text-right">
+            <div class="text-[11px] text-slate-400">Est. Arrival</div>
+            <div id="day2Arrival" class="text-lg font-extrabold text-emerald-400">4:00 PM</div>
+          </div>
+        </div>
+        <div class="mt-4 rounded-xl border border-slate-800 bg-slate-950/60 p-4">
+          <div class="mb-2 flex items-center justify-between text-xs">
+            <span class="font-medium text-slate-300">Departure Time</span>
+            <span id="day2DepLabel" class="font-mono font-bold text-amber-300">7:00 AM</span>
+          </div>
+          <input id="day2DepSlider" type="range" min="300" max="600" step="15" value="420" class="w-full" />
+          <div class="mt-1 flex justify-between text-[10px] text-slate-500">
+            <span>5:00 AM</span>
+            <span>7:30 AM</span>
+            <span>10:00 AM</span>
+          </div>
+          <p id="day2Warning" class="mt-2 text-[11px] text-slate-400"></p>
+        </div>
+
+        <!-- Day 2 Rest & Fuel Checkpoints -->
+        <div class="mt-4">
+          <h3 class="mb-2.5 text-xs font-bold uppercase tracking-wider text-slate-400">NH 19 / GT Road Rest &amp; Fuel Checkpoints</h3>
+          <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+            <div class="rounded-xl border border-slate-800 bg-slate-950/50 p-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-white">NH19 Cafe &amp; Chandauli Fuel</span>
+                <span class="font-mono text-[10px] text-sky-300">~25–40 km</span>
+              </div>
+              <p class="mt-0.5 text-[11px] text-slate-400">Early coffee stop &amp; fuel top-up after exiting Varanasi.</p>
+            </div>
+            <div class="rounded-xl border border-slate-800 bg-slate-950/50 p-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-white">Sasaram — Haveli / Cafe Culture</span>
+                <span class="font-mono text-[10px] text-sky-300">~115 km</span>
+              </div>
+              <p class="mt-0.5 text-[11px] text-slate-400">Mid-morning break right along Grand Trunk Road.</p>
+            </div>
+            <div class="rounded-xl border border-slate-800 bg-slate-950/50 p-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-white">Chouparan — 24h Family Hotel &amp; Fuel</span>
+                <span class="font-mono text-[10px] text-sky-300">~260 km</span>
+              </div>
+              <p class="mt-0.5 text-[11px] text-slate-400">Reliable NH 19 lunch halt &amp; tank refill before turning south.</p>
+            </div>
+            <div class="rounded-xl border border-slate-800 bg-slate-950/50 p-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-white">Ramgarh Bypass / Ranchi Entry</span>
+                <span class="font-mono text-[10px] text-sky-300">~365 km</span>
+              </div>
+              <p class="mt-0.5 text-[11px] text-slate-400">Quick stretch &amp; tea before the final approach to Ranchi.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Day 3 Card -->
+      <section class="rounded-2xl border border-slate-800 bg-slate-900/80 p-5 shadow-xl sm:p-6">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <span class="inline-block rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-[11px] font-bold text-emerald-300">Day 3 • ~413 km • ~8–10 hrs</span>
+            <h2 class="mt-2 text-lg font-bold text-white sm:text-xl">Maplewood Hotel, Ranchi → Kataka (Cuttack)</h2>
+            <p class="mt-1 text-xs text-slate-400">Southbound Jharkhand–Odisha highway corridor • Final destination</p>
+          </div>
+          <div class="text-right">
+            <div class="text-[11px] text-slate-400">Est. Arrival</div>
+            <div id="day3Arrival" class="text-lg font-extrabold text-emerald-400">4:30 PM</div>
+          </div>
+        </div>
+        <div class="mt-4 rounded-xl border border-slate-800 bg-slate-950/60 p-4">
+          <div class="mb-2 flex items-center justify-between text-xs">
+            <span class="font-medium text-slate-300">Departure Time</span>
+            <span id="day3DepLabel" class="font-mono font-bold text-amber-300">7:30 AM</span>
+          </div>
+          <input id="day3DepSlider" type="range" min="300" max="600" step="15" value="450" class="w-full" />
+          <div class="mt-1 flex justify-between text-[10px] text-slate-500">
+            <span>5:00 AM</span>
+            <span>7:30 AM</span>
+            <span>10:00 AM</span>
+          </div>
+          <p id="day3Warning" class="mt-2 text-[11px] text-slate-400"></p>
+        </div>
+
+        <!-- Day 3 Rest & Fuel Checkpoints -->
+        <div class="mt-4">
+          <h3 class="mb-2.5 text-xs font-bold uppercase tracking-wider text-slate-400">Jharkhand–Odisha Rest &amp; Fuel Checkpoints</h3>
+          <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+            <div class="rounded-xl border border-slate-800 bg-slate-950/50 p-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-white">Tamar / Bundu Highway Fuel</span>
+                <span class="font-mono text-[10px] text-emerald-300">~50 km</span>
+              </div>
+              <p class="mt-0.5 text-[11px] text-slate-400">Top up fuel after clearing Ranchi city traffic.</p>
+            </div>
+            <div class="rounded-xl border border-slate-800 bg-slate-950/50 p-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-white">Jamshedpur Bypass / Baharagora</span>
+                <span class="font-mono text-[10px] text-emerald-300">~160–220 km</span>
+              </div>
+              <p class="mt-0.5 text-[11px] text-slate-400">Good mid-day meal, washroom break &amp; fuel stop near the border.</p>
+            </div>
+            <div class="rounded-xl border border-slate-800 bg-slate-950/50 p-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-white">Baripada / Balasore (NH 16)</span>
+                <span class="font-mono text-[10px] text-emerald-300">~280 km</span>
+              </div>
+              <p class="mt-0.5 text-[11px] text-slate-400">Reliable highway dhabas, cafes &amp; major fuel stations on NH 16.</p>
+            </div>
+            <div class="rounded-xl border border-slate-800 bg-slate-950/50 p-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-white">Bhadrak / Jajpur Road Halt</span>
+                <span class="font-mono text-[10px] text-emerald-300">~345 km</span>
+              </div>
+              <p class="mt-0.5 text-[11px] text-slate-400">Final evening tea &amp; stretch before rolling into Cuttack.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- TAB 2: Live Route Tracker -->
+    <section id="tab-live" class="tab-panel hidden space-y-5 rounded-2xl border border-slate-800 bg-slate-900/80 p-5 shadow-xl sm:p-6">
+      <!-- Status Header & Host Controls -->
+      <div class="flex flex-col gap-4 border-b border-slate-800 pb-5 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <div class="flex items-center gap-2">
+            <span id="gpsStatusDot" class="h-2.5 w-2.5 rounded-full bg-sky-400"></span>
+            <span id="gpsStatusText" class="text-xs font-semibold uppercase tracking-wider text-sky-300">Viewer Mode — Read Only</span>
+          </div>
+          <h2 class="mt-1.5 text-lg font-bold text-white sm:text-xl">Live Route Timeline</h2>
+          <p id="viewerModeBadge" class="mt-0.5 text-xs text-slate-400">Tracking updates are controlled by the host.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            id="openAuthModalBtn"
+            type="button"
+            class="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-800 px-3.5 py-2 text-xs font-semibold text-slate-200 transition hover:bg-slate-700"
+          >
+            Host Sign In
+          </button>
+          <button
+            id="toggleGpsBtn"
+            type="button"
+            class="hidden inline-flex items-center gap-2 rounded-xl bg-emerald-500 px-4 py-2.5 text-sm font-bold text-slate-950 shadow-lg shadow-emerald-500/20 transition hover:bg-emerald-400"
+          >
+            <span id="toggleGpsLabel">Start Live Tracking</span>
+          </button>
+          <button
+            id="hostSignOutBtn"
+            type="button"
+            class="hidden inline-flex items-center gap-1.5 rounded-xl border border-rose-500/40 bg-rose-500/10 px-3.5 py-2 text-xs font-semibold text-rose-300 transition hover:bg-rose-500/20"
+          >
+            Sign Out
+          </button>
+        </div>
+      </div>
+
+      <!-- Error Banner -->
+      <div id="gpsErrorBanner" class="hidden rounded-xl border border-rose-500/40 bg-rose-500/10 p-3 text-xs text-rose-300"></div>
+
+      <!-- Progress Summary & Telemetry -->
+      <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
+        <div class="rounded-xl border border-slate-800 bg-slate-950/60 p-3.5">
+          <div class="text-[11px] text-slate-400">Route Progress</div>
+          <div id="liveProgressKm" class="mt-1 text-base font-bold text-white">0 km / 1,638 km</div>
+          <div id="liveProgressPct" class="mt-0.5 text-[11px] font-semibold text-amber-300">0% Complete</div>
+        </div>
+        <div class="rounded-xl border border-slate-800 bg-slate-950/60 p-3.5">
+          <div class="text-[11px] text-slate-400">Next Stop</div>
+          <div id="liveNextStop" class="mt-1 truncate text-base font-bold text-white">Dev Residency</div>
+          <div id="liveNextEta" class="mt-0.5 text-[11px] font-semibold text-sky-300">815 km • ~13h 35m</div>
+        </div>
+        <div class="rounded-xl border border-slate-800 bg-slate-950/60 p-3.5">
+          <div class="text-[11px] text-slate-400">Final Destination ETA</div>
+          <div id="liveFinalEta" class="mt-1 text-base font-bold text-emerald-400">~27h 18m</div>
+          <div id="liveFinalDist" class="mt-0.5 text-[11px] text-slate-400">1,638 km remaining</div>
+        </div>
+      </div>
+
+      <!-- Coords / Meta Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-800 bg-slate-950/40 px-4 py-2.5 text-[11px] text-slate-400">
+        <span>Coordinates: <strong id="liveCoords" class="font-mono text-slate-200">-- , --</strong></span>
+        <span id="liveMeta">Speed: -- • Updated: --</span>
+      </div>
+
+      <!-- Position Simulation Slider (Visible to Everyone) -->
+      <div id="simSliderCard" class="rounded-xl border border-amber-500/30 bg-amber-500/5 p-4">
+        <div class="mb-2 flex items-center justify-between text-xs">
+          <span class="font-semibold text-amber-300">Simulate Position</span>
+          <span id="simSliderLabel" class="font-mono font-bold text-white">0 km</span>
+        </div>
+        <input id="simPositionSlider" type="range" min="0" max="1638" step="5" value="0" class="w-full" />
+        <div class="mt-1 flex justify-between text-[10px] text-slate-400">
+          <span>Delhi (0)</span>
+          <span>Varanasi (815)</span>
+          <span>Ranchi (1,225)</span>
+          <span>Cuttack (1,638)</span>
+        </div>
+      </div>
+
+      <!-- Vertical Route Timeline -->
+      <div class="relative ml-2 border-l-2 border-slate-800 py-2">
+        <div id="liveTimelineFill" class="absolute -left-[2px] top-0 w-[2px] bg-amber-400 transition-all duration-500" style="height: 0%;"></div>
+        <div id="liveTimelineStops" class="space-y-4">
+          <!-- Populated by JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: Toll & Fuel Calculator -->
+    <section id="tab-budget" class="tab-panel hidden rounded-2xl border border-slate-800 bg-slate-900/80 p-5 shadow-xl sm:p-6">
+      <h2 class="text-lg font-bold text-white sm:text-xl">Toll &amp; Fuel Cost Calculator</h2>
+      <p class="mt-1 text-xs text-slate-400">Estimate one-way driving expenses for the 1,638 km trip split across 3 travelers.</p>
+
+      <div class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <div class="rounded-xl border border-slate-800 bg-slate-950/60 p-4">
+          <div class="mb-2 flex justify-between text-xs">
+            <span class="text-slate-300">Car Mileage (km/L)</span>
+            <span id="mileageLabel" class="font-mono font-bold text-amber-300">16 km/L</span>
+          </div>
+          <input id="mileageSlider" type="range" min="8" max="28" step="1" value="16" class="w-full" />
+        </div>
+        <div class="rounded-xl border border-slate-800 bg-slate-950/60 p-4">
+          <div class="mb-2 flex justify-between text-xs">
+            <span class="text-slate-300">Fuel Price (₹/L)</span>
+            <span id="fuelPriceLabel" class="font-mono font-bold text-amber-300">₹95 / L</span>
+          </div>
+          <input id="fuelPriceSlider" type="range" min="70" max="120" step="1" value="95" class="w-full" />
+        </div>
+        <div class="rounded-xl border border-slate-800 bg-slate-950/60 p-4 sm:col-span-2">
+          <div class="mb-2 flex justify-between text-xs">
+            <span class="text-slate-300">Estimated Tolls (FASTag)</span>
+            <span id="tollLabel" class="font-mono font-bold text-amber-300">₹3,500</span>
+          </div>
+          <input id="tollSlider" type="range" min="1500" max="5000" step="100" value="3500" class="w-full" />
+          <p class="mt-2 text-[11px] text-slate-400">Note: NHAI FASTag Annual Pass does <span class="font-semibold text-amber-300">not</span> cover the UPEIDA Ganga Expressway (~₹1,515 one-way). Keep ₹1,800–₹2,000 regular balance ready.</p>
+        </div>
+      </div>
+
+      <div class="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
+        <div class="rounded-xl border border-slate-800 bg-slate-950/70 p-3.5">
+          <div class="text-[11px] text-slate-400">Fuel Needed</div>
+          <div id="calcFuelLiters" class="mt-1 text-lg font-bold text-white">102.4 L</div>
+        </div>
+        <div class="rounded-xl border border-slate-800 bg-slate-950/70 p-3.5">
+          <div class="text-[11px] text-slate-400">Fuel Cost</div>
+          <div id="calcFuelCost" class="mt-1 text-lg font-bold text-amber-300">₹9,726</div>
+        </div>
+        <div class="rounded-xl border border-slate-800 bg-slate-950/70 p-3.5">
+          <div class="text-[11px] text-slate-400">Total (Fuel + Toll)</div>
+          <div id="calcTotalCost" class="mt-1 text-lg font-bold text-emerald-400">₹13,226</div>
+        </div>
+        <div class="rounded-xl border border-slate-800 bg-slate-950/70 p-3.5">
+          <div class="text-[11px] text-slate-400">Per Person (÷ 3)</div>
+          <div id="calcPerPerson" class="mt-1 text-lg font-bold text-sky-300">₹4,409</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: Persistent Pre-Trip Checklist -->
+    <section id="tab-checklist" class="tab-panel hidden rounded-2xl border border-slate-800 bg-slate-900/80 p-5 shadow-xl sm:p-6">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-lg font-bold text-white sm:text-xl">Pre-Trip Checklist</h2>
+          <p class="mt-1 text-xs text-slate-400">Saved automatically on your device.</p>
+        </div>
+        <span id="checklistProgress" class="rounded-full bg-amber-500/15 px-3 py-1 text-xs font-bold text-amber-300">0 / 8 Done</span>
+      </div>
+      <div id="checklistItems" class="mt-5 space-y-2.5">
+        <!-- Populated by JavaScript -->
+      </div>
+    </section>
+
+    <footer class="mt-8 text-center text-[11px] text-slate-500">
+      Delhi → Varanasi → Ranchi → Cuttack • Built for December 2026
+    </footer>
+  </div>
+
+  <!-- Host Sign-In Modal -->
+  <div id="authModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 p-4 backdrop-blur-sm">
+    <div class="w-full max-w-sm rounded-2xl border border-slate-800 bg-slate-900 p-6 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-bold text-white">Host Sign In</h3>
+        <button id="closeAuthModalBtn" type="button" class="rounded-lg p-1 text-slate-400 hover:bg-slate-800 hover:text-white">
+          <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <p class="mt-1 text-xs text-slate-400">Sign in to broadcast live GPS updates or simulate your position.</p>
+      <form id="hostLoginForm" class="mt-4 space-y-3">
+        <div>
+          <label for="hostUsername" class="mb-1 block text-xs font-medium text-slate-300">Username</label>
+          <input id="hostUsername" type="text" required autocomplete="username" placeholder="admin" class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white outline-none focus:border-amber-500" />
+        </div>
+        <div>
+          <label for="hostPassword" class="mb-1 block text-xs font-medium text-slate-300">Password</label>
+          <input id="hostPassword" type="password" required autocomplete="current-password" placeholder="••••••••" class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white outline-none focus:border-amber-500" />
+        </div>
+        <p id="authModalError" class="hidden text-xs font-medium text-rose-400"></p>
+        <button type="submit" class="w-full rounded-xl bg-amber-500 py-2.5 text-sm font-bold text-slate-950 transition hover:bg-amber-400">
+          Unlock Host Controls
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // --- Core Trip Constants ---
+    const TOTAL_ROUTE_KM = 1638;
+    const HOST_USER = "admin";
+    const HOST_PASS = "admin123";
+    const STORAGE_AUTH_KEY = "trip_host_authenticated_v1";
+    const STORAGE_LOC_KEY = "trip_live_location_v1";
+
+    const ROUTE_STOPS = [
+      {
+        name: "Mayur Vihar Phase III — New Delhi",
+        km: 0,
+        day: "Day 1 Start",
+        type: "start",
+        lat: 28.6095544,
+        lng: 77.3302981,
+        note: "Depart by 5:30–6:00 AM via Delhi–Meerut corridor & Ganga Expressway."
+      },
+      {
+        name: "Dev Residency Hotel — Varanasi",
+        km: 815,
+        day: "Day 1 Night Stay • Day 2 Start",
+        type: "stay",
+        lat: 25.282134,
+        lng: 82.9914636,
+        note: "Ho. No. B-33/33-67, Naria, Bhelupur • Valet parking & 24h reception."
+      },
+      {
+        name: "Maplewood Hotel — Ranchi",
+        km: 1225,
+        day: "Day 2 Night Stay • Day 3 Start",
+        type: "stay",
+        lat: 23.3546355,
+        lng: 85.3332825,
+        note: "Old Hazaribagh Rd, Siromtoli Chowk • Confirm parking & extra bed."
+      },
+      {
+        name: "Kataka (Cuttack) — Odisha",
+        km: 1638,
+        day: "Day 3 Destination",
+        type: "dest",
+        lat: 20.462521,
+        lng: 85.8829895,
+        note: "Final destination via southbound Jharkhand–Odisha highway corridor."
+      }
+    ];
+
+    // --- State ---
+    let isOwner = localStorage.getItem(STORAGE_AUTH_KEY) === "true";
+    let isTracking = false;
+    let watchId = null;
+    let currentRouteKm = 0;
+
+    // --- Live Route DOM References ---
+    const gpsStatusDot = document.getElementById("gpsStatusDot");
+    const gpsStatusText = document.getElementById("gpsStatusText");
+    const viewerModeBadge = document.getElementById("viewerModeBadge");
+    const openAuthModalBtn = document.getElementById("openAuthModalBtn");
+    const hostSignOutBtn = document.getElementById("hostSignOutBtn");
+    const toggleGpsBtn = document.getElementById("toggleGpsBtn");
+    const toggleGpsLabel = document.getElementById("toggleGpsLabel");
+    const gpsErrorBanner = document.getElementById("gpsErrorBanner");
+
+    const authModal = document.getElementById("authModal");
+    const closeAuthModalBtn = document.getElementById("closeAuthModalBtn");
+    const hostLoginForm = document.getElementById("hostLoginForm");
+    const authModalError = document.getElementById("authModalError");
+
+    const liveProgressKm = document.getElementById("liveProgressKm");
+    const liveProgressPct = document.getElementById("liveProgressPct");
+    const liveNextStop = document.getElementById("liveNextStop");
+    const liveNextEta = document.getElementById("liveNextEta");
+    const liveFinalEta = document.getElementById("liveFinalEta");
+    const liveFinalDist = document.getElementById("liveFinalDist");
+    const liveCoords = document.getElementById("liveCoords");
+    const liveMeta = document.getElementById("liveMeta");
+
+    const simPositionSlider = document.getElementById("simPositionSlider");
+    const simSliderLabel = document.getElementById("simSliderLabel");
+    const liveTimelineFill = document.getElementById("liveTimelineFill");
+    const liveTimelineStops = document.getElementById("liveTimelineStops");
+
+    // --- Helpers ---
+    function haversineKm(lat1, lon1, lat2, lon2) {
+      const R = 6371;
+      const dLat = ((lat2 - lat1) * Math.PI) / 180;
+      const dLon = ((lon2 - lon1) * Math.PI) / 180;
+      const a =
+        Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+        Math.cos((lat1 * Math.PI) / 180) *
+          Math.cos((lat2 * Math.PI) / 180) *
+          Math.sin(dLon / 2) *
+          Math.sin(dLon / 2);
+      return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    }
+
+    function formatEta(hours) {
+      if (hours <= 0.05) return "Arrived";
+      const h = Math.floor(hours);
+      const m = Math.round((hours - h) * 60);
+      if (h === 0) return `${m} min`;
+      return `~${h}h ${m}m`;
+    }
+
+    function formatLastUpdated(ts) {
+      if (!ts) return "--";
+      try {
+        const d = new Date(ts);
+        return d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      } catch {
+        return "--";
+      }
+    }
+
+    function mapCoordsToRouteKm(lat, lng) {
+      let nearestIdx = 0;
+      let minDist = Infinity;
+      for (let i = 0; i < ROUTE_STOPS.length; i++) {
+        const d = haversineKm(lat, lng, ROUTE_STOPS[i].lat, ROUTE_STOPS[i].lng);
+        if (d < minDist) {
+          minDist = d;
+          nearestIdx = i;
+        }
+      }
+      return { km: ROUTE_STOPS[nearestIdx].km, nearestStop: ROUTE_STOPS[nearestIdx], offRouteKm: minDist };
+    }
+
+    function showGpsError(msg) {
+      gpsErrorBanner.textContent = msg;
+      gpsErrorBanner.classList.remove("hidden");
+    }
+
+    function hideGpsError() {
+      gpsErrorBanner.classList.add("hidden");
+    }
+
+    function updateControlsUI() {
+      if (isOwner) {
+        viewerModeBadge.classList.add("hidden");
+        openAuthModalBtn.classList.add("hidden");
+        hostSignOutBtn.classList.remove("hidden");
+        toggleGpsBtn.classList.remove("hidden");
+        if (!isTracking) {
+          gpsStatusDot.className = "h-2.5 w-2.5 rounded-full bg-slate-500";
+          gpsStatusText.textContent = "Host Ready — Broadcast Paused";
+          gpsStatusText.className = "text-xs font-semibold uppercase tracking-wider text-slate-400";
+        }
+      } else {
+        viewerModeBadge.classList.remove("hidden");
+        openAuthModalBtn.classList.remove("hidden");
+        hostSignOutBtn.classList.add("hidden");
+        toggleGpsBtn.classList.add("hidden");
+        if (isTracking) stopTracking();
+        gpsStatusDot.className = "h-2.5 w-2.5 rounded-full bg-sky-400";
+        gpsStatusText.textContent = "Viewer Mode — Read Only";
+        gpsStatusText.className = "text-xs font-semibold uppercase tracking-wider text-sky-300";
+      }
+    }
+
+    function renderLiveTimeline(km, speedKmh = 60, coordsLabel = null, updatedAt = null) {
+      const clampedKm = Math.max(0, Math.min(TOTAL_ROUTE_KM, km));
+      currentRouteKm = clampedKm;
+      const pct = Math.round((clampedKm / TOTAL_ROUTE_KM) * 100);
+      const effectiveSpeed = speedKmh && speedKmh > 10 ? speedKmh : 60;
+
+      if (liveProgressKm) liveProgressKm.textContent = `${Math.round(clampedKm).toLocaleString("en-IN")} km / 1,638 km`;
+      if (liveProgressPct) liveProgressPct.textContent = `${pct}% Complete`;
+      if (simSliderLabel) simSliderLabel.textContent = `${Math.round(clampedKm)} km`;
+      if (simPositionSlider) simPositionSlider.value = Math.round(clampedKm);
+      if (liveTimelineFill) liveTimelineFill.style.height = `${pct}%`;
+
+      const remainingFinalKm = Math.max(0, TOTAL_ROUTE_KM - clampedKm);
+      if (liveFinalDist) liveFinalDist.textContent = `${Math.round(remainingFinalKm).toLocaleString("en-IN")} km remaining`;
+      if (liveFinalEta) liveFinalEta.textContent = formatEta(remainingFinalKm / effectiveSpeed);
+
+      const nextStop = ROUTE_STOPS.find((s) => s.km > clampedKm) || ROUTE_STOPS[ROUTE_STOPS.length - 1];
+      const distToNext = Math.max(0, nextStop.km - clampedKm);
+      if (liveNextStop) liveNextStop.textContent = nextStop.name.split("—")[0].trim();
+      if (liveNextEta) {
+        liveNextEta.textContent =
+          distToNext === 0 ? "At Destination" : `${Math.round(distToNext)} km • ${formatEta(distToNext / effectiveSpeed)}`;
+      }
+
+      if (coordsLabel !== null && liveCoords) {
+        liveCoords.textContent = coordsLabel;
+      }
+      if ((updatedAt !== null || speedKmh !== null) && liveMeta) {
+        liveMeta.textContent = `Speed: ${speedKmh ? Math.round(speedKmh) + " km/h" : "--"} • Updated: ${formatLastUpdated(updatedAt)}`;
+      }
+
+      if (!liveTimelineStops) return;
+
+      liveTimelineStops.innerHTML = ROUTE_STOPS.map((stop, idx) => {
+        const nextKm = ROUTE_STOPS[idx + 1] ? ROUTE_STOPS[idx + 1].km : TOTAL_ROUTE_KM + 1;
+        const isPassed = clampedKm >= nextKm || (clampedKm === TOTAL_ROUTE_KM && stop.km === TOTAL_ROUTE_KM);
+        const isActive = !isPassed && clampedKm >= stop.km && clampedKm < nextKm;
+
+        let dotClass = "border-slate-600 bg-slate-900";
+        let cardClass = "border-slate-800 bg-slate-950/50";
+        let badge = `<span class="rounded bg-slate-800 px-2 py-0.5 text-[10px] font-medium text-slate-400">Upcoming</span>`;
+
+        if (isPassed) {
+          dotClass = "border-emerald-400 bg-emerald-400";
+          cardClass = "border-emerald-500/30 bg-emerald-500/5";
+          badge = `<span class="rounded bg-emerald-500/20 px-2 py-0.5 text-[10px] font-bold text-emerald-300">Passed</span>`;
+        } else if (isActive) {
+          dotClass = "border-amber-400 bg-amber-400 ring-4 ring-amber-400/25 animate-pulse";
+          cardClass = "border-amber-500/60 bg-amber-500/10 shadow-lg shadow-amber-500/10";
+          badge = `<span class="rounded bg-amber-500/25 px-2 py-0.5 text-[10px] font-bold text-amber-300">Active Segment</span>`;
+        }
+
+        const typeIcon = stop.type === "stay" ? "🏨" : stop.type === "dest" ? "🏁" : "🚗";
+
+        return `
+          <div class="relative pl-8">
+            <span class="absolute -left-[8px] top-4 h-3.5 w-3.5 rounded-full border-2 ${dotClass} transition-all duration-300"></span>
+            <div class="rounded-xl border ${cardClass} p-4 transition-all duration-300">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="text-base">${typeIcon}</span>
+                  <h3 class="text-sm font-bold text-white sm:text-base">${stop.name}</h3>
+                </div>
+                <div class="flex items-center gap-2">
+                  ${badge}
+                  <span class="rounded bg-slate-900 px-2 py-0.5 font-mono text-[11px] font-semibold text-amber-300">${stop.km.toLocaleString("en-IN")} km</span>
+                </div>
+              </div>
+              <div class="mt-1 text-xs font-medium text-slate-400">${stop.day}</div>
+              <p class="mt-1.5 text-xs text-slate-300">${stop.note}</p>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function saveLiveLocation(payload) {
+      if (!isOwner) return;
+      try {
+        localStorage.setItem(
+          STORAGE_LOC_KEY,
+          JSON.stringify({ ...payload, updatedAt: Date.now() })
+        );
+      } catch (err) {
+        // Ignore storage quota errors
+      }
+    }
+
+    function loadSavedLocation() {
+      try {
+        const raw = localStorage.getItem(STORAGE_LOC_KEY);
+        if (!raw) return false;
+        const data = JSON.parse(raw);
+        const coordsStr =
+          data.mode === "simulated"
+            ? "Simulated Mode"
+            : data.lat != null && data.lng != null
+            ? `${Number(data.lat).toFixed(4)}, ${Number(data.lng).toFixed(4)}`
+            : "-- , --";
+        renderLiveTimeline(Number(data.km) || 0, Number(data.speedKmh) || 60, coordsStr, data.updatedAt || null);
+        return true;
+      } catch {
+        return false;
+      }
+    }
+
+    function stopTracking() {
+      if (watchId !== null && navigator.geolocation) {
+        navigator.geolocation.clearWatch(watchId);
+        watchId = null;
+      }
+      isTracking = false;
+      gpsStatusDot.className = "h-2.5 w-2.5 rounded-full bg-slate-500";
+      gpsStatusText.textContent = isOwner ? "Host Ready — Broadcast Paused" : "Viewer Mode — Read Only";
+      gpsStatusText.className = "text-xs font-semibold uppercase tracking-wider text-slate-400";
+      toggleGpsBtn.className = "inline-flex items-center gap-2 rounded-xl bg-emerald-500 px-4 py-2.5 text-sm font-bold text-slate-950 shadow-lg shadow-emerald-500/20 transition hover:bg-emerald-400";
+      toggleGpsLabel.textContent = "Start Live Tracking";
+    }
+
+    function startTracking() {
+      if (!isOwner) return;
+      hideGpsError();
+      if (!navigator.geolocation) {
+        showGpsError("Geolocation is not supported by your browser. Use the Simulate Position slider below.");
+        return;
+      }
+
+      isTracking = true;
+      gpsStatusDot.className = "h-2.5 w-2.5 rounded-full bg-amber-400 animate-pulse";
+      gpsStatusText.textContent = "Acquiring GPS Signal...";
+      gpsStatusText.className = "text-xs font-semibold uppercase tracking-wider text-amber-300";
+      toggleGpsBtn.className = "inline-flex items-center gap-2 rounded-xl bg-rose-500 px-4 py-2.5 text-sm font-bold text-white shadow-lg shadow-rose-500/20 transition hover:bg-rose-400";
+      toggleGpsLabel.textContent = "Stop Live Tracking";
+
+      watchId = navigator.geolocation.watchPosition(
+        (pos) => {
+          hideGpsError();
+          const { latitude, longitude, accuracy, speed, heading } = pos.coords;
+          const speedKmh = speed !== null && !Number.isNaN(speed) ? Math.round(speed * 3.6) : 0;
+          const mapped = mapCoordsToRouteKm(latitude, longitude);
+          const coordsLabel = `${latitude.toFixed(4)}, ${longitude.toFixed(4)}`;
+
+          gpsStatusDot.className = "h-2.5 w-2.5 rounded-full bg-emerald-400 animate-pulse";
+          gpsStatusText.textContent = "Broadcasting Live GPS";
+          gpsStatusText.className = "text-xs font-semibold uppercase tracking-wider text-emerald-400";
+
+          renderLiveTimeline(mapped.km, speedKmh || 60, coordsLabel, Date.now());
+          saveLiveLocation({
+            km: mapped.km,
+            lat: latitude,
+            lng: longitude,
+            speedKmh: speedKmh || 0,
+            accuracy: Math.round(accuracy || 0),
+            heading: heading !== null && !Number.isNaN(heading) ? Math.round(heading) : null,
+            mode: "live"
+          });
+        },
+        (err) => {
+          let message = "Unable to retrieve your location.";
+          if (err.code === 1) message = "Location permission denied. Enable GPS access in browser settings or use the Simulate Position slider.";
+          if (err.code === 2) message = "GPS signal unavailable. Check device location services.";
+          if (err.code === 3) message = "GPS request timed out.";
+          showGpsError(message);
+          stopTracking();
+        },
+        { enableHighAccuracy: true, maximumAge: 5000, timeout: 15000 }
+      );
+    }
+
+    // Modal handlers
+    openAuthModalBtn.addEventListener("click", () => {
+      authModalError.classList.add("hidden");
+      authModal.classList.remove("hidden");
+      authModal.classList.add("flex");
+    });
+
+    closeAuthModalBtn.addEventListener("click", () => {
+      authModal.classList.add("hidden");
+      authModal.classList.remove("flex");
+    });
+
+    authModal.addEventListener("click", (e) => {
+      if (e.target === authModal) {
+        authModal.classList.add("hidden");
+        authModal.classList.remove("flex");
+      }
+    });
+
+    hostLoginForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const username = document.getElementById("hostUsername").value.trim();
+      const password = document.getElementById("hostPassword").value;
+
+      if (username === HOST_USER && password === HOST_PASS) {
+        isOwner = true;
+        localStorage.setItem(STORAGE_AUTH_KEY, "true");
+        authModalError.classList.add("hidden");
+        authModal.classList.add("hidden");
+        authModal.classList.remove("flex");
+        hostLoginForm.reset();
+        updateControlsUI();
+      } else {
+        authModalError.textContent = "Invalid username or password.";
+        authModalError.classList.remove("hidden");
+      }
+    });
+
+    hostSignOutBtn.addEventListener("click", () => {
+      if (isTracking) stopTracking();
+      isOwner = false;
+      localStorage.removeItem(STORAGE_AUTH_KEY);
+      updateControlsUI();
+    });
+
+    toggleGpsBtn.addEventListener("click", () => {
+      if (!isOwner) return;
+      if (isTracking) stopTracking();
+      else startTracking();
+    });
+
+    simPositionSlider.addEventListener("input", (e) => {
+      const simKm = parseFloat(e.target.value);
+      if (isTracking) stopTracking();
+      hideGpsError();
+      gpsStatusDot.className = "h-2.5 w-2.5 rounded-full bg-amber-400";
+      gpsStatusText.textContent = isOwner ? "Host Simulation Active" : "Previewing Route (Local)";
+      gpsStatusText.className = "text-xs font-semibold uppercase tracking-wider text-amber-300";
+      renderLiveTimeline(simKm, 60, "Simulated Mode", Date.now());
+      if (isOwner) {
+        saveLiveLocation({
+          km: simKm,
+          lat: null,
+          lng: null,
+          speedKmh: 60,
+          mode: "simulated"
+        });
+      }
+    });
+
+    // Initial render
+    updateControlsUI();
+    if (!loadSavedLocation()) {
+      renderLiveTimeline(0, 60, "-- , --", null);
+    }
+
+    // --- Tab Switching ---
+    const tabBtns = document.querySelectorAll(".tab-btn");
+    const tabPanels = document.querySelectorAll(".tab-panel");
+    tabBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = btn.getAttribute("data-tab");
+        tabBtns.forEach((b) => {
+          const active = b.getAttribute("data-tab") === target;
+          b.className = active
+            ? "tab-btn flex-1 rounded-xl bg-amber-500 px-3 py-2.5 text-xs font-bold text-slate-950 transition sm:text-sm"
+            : "tab-btn flex-1 rounded-xl px-3 py-2.5 text-xs font-semibold text-slate-300 transition hover:bg-slate-800 hover:text-white sm:text-sm";
+        });
+        tabPanels.forEach((p) => {
+          if (p.id === `tab-${target}`) p.classList.remove("hidden");
+          else p.classList.add("hidden");
+        });
+      });
+    });
+
+    // --- Itinerary Sliders ---
+    function fmtMins(totalMins) {
+      const m = ((totalMins % 1440) + 1440) % 1440;
+      const h24 = Math.floor(m / 60);
+      const mins = m % 60;
+      const ampm = h24 >= 12 ? "PM" : "AM";
+      const h12 = h24 % 12 === 0 ? 12 : h24 % 12;
+      return `${h12}:${String(mins).padStart(2, "0")} ${ampm}`;
+    }
+
+    function bindDaySlider(sliderId, depLabelId, arrLabelId, warnId, driveMins) {
+      const slider = document.getElementById(sliderId);
+      const depLabel = document.getElementById(depLabelId);
+      const arrLabel = document.getElementById(arrLabelId);
+      const warn = document.getElementById(warnId);
+      if (!slider) return;
+      const update = () => {
+        const dep = Number(slider.value);
+        const arr = dep + driveMins;
+        depLabel.textContent = fmtMins(dep);
+        arrLabel.textContent = fmtMins(arr);
+        if (arr > 1140) {
+          warn.textContent = "⚠️ Late evening arrival in December — expect winter fog & slower final approach.";
+          warn.className = "mt-2 text-[11px] font-medium text-amber-300";
+        } else if (arr > 1035) {
+          warn.textContent = "Arriving after December sunset (~5:15 PM). Keep headlights & fog lamps ready.";
+          warn.className = "mt-2 text-[11px] text-slate-400";
+        } else {
+          warn.textContent = "Comfortable daylight arrival before peak evening traffic.";
+          warn.className = "mt-2 text-[11px] text-emerald-400";
+        }
+      };
+      slider.addEventListener("input", update);
+      update();
+    }
+
+    bindDaySlider("day1DepSlider", "day1DepLabel", "day1Arrival", "day1Warning", 810);
+    bindDaySlider("day2DepSlider", "day2DepLabel", "day2Arrival", "day2Warning", 540);
+    bindDaySlider("day3DepSlider", "day3DepLabel", "day3Arrival", "day3Warning", 540);
+
+    // --- Toll & Fuel Calculator ---
+    const mileageSlider = document.getElementById("mileageSlider");
+    const fuelPriceSlider = document.getElementById("fuelPriceSlider");
+    const tollSlider = document.getElementById("tollSlider");
+    function updateBudget() {
+      const mpg = Number(mileageSlider.value);
+      const price = Number(fuelPriceSlider.value);
+      const toll = Number(tollSlider.value);
+      const liters = TOTAL_ROUTE_KM / mpg;
+      const fuelCost = liters * price;
+      const total = fuelCost + toll;
+      document.getElementById("mileageLabel").textContent = `${mpg} km/L`;
+      document.getElementById("fuelPriceLabel").textContent = `₹${price} / L`;
+      document.getElementById("tollLabel").textContent = `₹${toll.toLocaleString("en-IN")}`;
+      document.getElementById("calcFuelLiters").textContent = `${liters.toFixed(1)} L`;
+      document.getElementById("calcFuelCost").textContent = `₹${Math.round(fuelCost).toLocaleString("en-IN")}`;
+      document.getElementById("calcTotalCost").textContent = `₹${Math.round(total).toLocaleString("en-IN")}`;
+      document.getElementById("calcPerPerson").textContent = `₹${Math.round(total / 3).toLocaleString("en-IN")}`;
+    }
+    [mileageSlider, fuelPriceSlider, tollSlider].forEach((el) => el.addEventListener("input", updateBudget));
+    updateBudget();
+
+    // --- Persistent Checklist ---
+    const CHECKLIST_KEY = "trip_checklist_v2";
+    const DEFAULT_TASKS = [
+      "Top up FASTag (₹3,500–₹4,000 total; ₹1,800–₹2,000 for Ganga Expressway)",
+      "Carry RC, Insurance, PUC, Driving Licence & vehicle transfer/NOC docs",
+      "Confirm parking & breakfast at Dev Residency Hotel, Varanasi",
+      "Confirm 2-room / extra-bed & parking at Maplewood Hotel, Ranchi",
+      "Check tyre pressure, spare tyre, coolant, wipers & fog lamps",
+      "Pack dry snacks, drinking water & power bank for 3 travelers",
+      "Download offline Google Maps for Delhi → Varanasi → Ranchi → Cuttack",
+      "Note UPEIDA helpline (14449) for Ganga Expressway support"
+    ];
+    let checkedMap = {};
+    try {
+      checkedMap = JSON.parse(localStorage.getItem(CHECKLIST_KEY) || "{}");
+    } catch {
+      checkedMap = {};
+    }
+    function renderChecklist() {
+      const container = document.getElementById("checklistItems");
+      let done = 0;
+      container.innerHTML = DEFAULT_TASKS.map((task, i) => {
+        const isDone = Boolean(checkedMap[i]);
+        if (isDone) done++;
+        return `
+          <label class="flex cursor-pointer items-start gap-3 rounded-xl border ${isDone ? "border-emerald-500/40 bg-emerald-500/10" : "border-slate-800 bg-slate-950/60"} p-3.5 transition hover:border-amber-500/40">
+            <input type="checkbox" data-idx="${i}" ${isDone ? "checked" : ""} class="mt-0.5 h-4 w-4 rounded accent-amber-500" />
+            <span class="text-xs sm:text-sm ${isDone ? "text-emerald-200 line-through opacity-80" : "text-slate-200"}">${task}</span>
+          </label>
+        `;
+      }).join("");
+      document.getElementById("checklistProgress").textContent = `${done} / ${DEFAULT_TASKS.length} Done`;
+      container.querySelectorAll("input[type='checkbox']").forEach((cb) => {
+        cb.addEventListener("change", (e) => {
+          checkedMap[e.target.getAttribute("data-idx")] = e.target.checked;
+          localStorage.setItem(CHECKLIST_KEY, JSON.stringify(checkedMap));
+          renderChecklist();
+        });
+      });
+    }
+    renderChecklist();
+  </script>
+</body>
+</html>
